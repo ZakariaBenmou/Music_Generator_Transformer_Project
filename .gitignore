@@ -1,0 +1,24 @@
+# Dépôt de présentation : code uniquement.
+# Jamais de données Aria-MIDI (CC-BY-NC-SA) ou MuseScore, de tokens, de poids ni de MIDI générés.
+data/
+models/
+runs/
+outputs/
+musescore_midi_files/
+venv
+venv/
+*.mid
+*.midi
+*.wav
+*.safetensors
+*.pt
+*.npy
+*.zip
+
+# notes de travail internes (chemins, noms de fichiers du dataset)
+CLAUDE.md
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
