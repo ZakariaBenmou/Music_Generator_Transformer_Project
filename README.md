@@ -16,10 +16,10 @@ The project followed two successive routes.
 
 1. **Qwen3.5-0.8B, trained by us.**
    - We added 2,982 MIDI tokens to it (the `AbsTokenizer` from [Aria](https://github.com/EleutherAI/aria-utils), about 3 tokens per note).
-   - It was pre-trained on 1 billion tokens of [Aria-MIDI](https://huggingface.co/datasets/loubb/aria-midi), then fine-tuned on about 3,000 MuseScore scores and on tags.
+   - It was pre-trained on 1 billion tokens of [Aria-MIDI](https://huggingface.co/datasets/loubb/aria-midi), then fine-tuned on about 3,000 scores and on tags.
    - It writes valid, regular, polyphonic pieces, but by ear the music stays choppy and has no structure: rated 1 to 3 out of 5. One billion tokens is not enough to learn the shape of a piece.
 2. **[aria-medium-base](https://huggingface.co/loubb/aria-medium-base) (Apache-2.0), fine-tuned.**
-   - The model is reimplemented (`scripts/aria_model.py`: same weights, identical logits), then fine-tuned on 150 M tokens (Aria-MIDI and MuseScore) with the tags.
+   - The model is reimplemented (`scripts/aria_model.py`: same weights, identical logits), then fine-tuned on 150 M tokens with the tags.
    - Notes twice as long, almost no loops, 79 tokens/s at generation time: rated 4 out of 5 on average by ear (first 3 rated pieces).
 
 Aria nevertheless **ignores** its header tags. On the same music, its loss is identical with the true tags and with the tags of another piece, even after two corrective attempts. Style is therefore controlled another way:
@@ -30,7 +30,7 @@ Aria nevertheless **ignores** its header tags. On the same music, its loss is id
   - a "typical" likelihood, neither too low (chaos) nor too high (loops), plus penalties for repetition and overly short notes.
 - **A continuation without loops.** The rest is generated in 10-second chunks; a chunk that repeats the previous 30 seconds is regenerated.
 
-A detailed report with losses, comparisons and incidents is in `outputs/bilan_projet.html` (in French). It is not versioned.
+A detailed report with losses, comparisons and incidents is in `outputs/bilan_projet.html`. It is not versioned.
 
 ## Available tags
 
@@ -86,10 +86,6 @@ ln -s ~/venvs/music_llm venv
 ./venv/bin/python scripts/app.py
 ```
 
-## Reproducing the model
-
-The data is not provided. Download Aria-MIDI (the "pruned" version) into `data/aria-midi/raw/`, and use your own score MIDI files in place of MuseScore. Long jobs resume after an interruption; on a shared machine, run them as services (`systemd-run --user`).
-
 | Step | Script |
 |---|---|
 | Train / validation / test split (by work or by title) | `make_splits.py` |
@@ -100,8 +96,6 @@ The data is not provided. Download Aria-MIDI (the "pruned" version) into `data/a
 | Judge: Aria hidden states on ~25,000 openings, then classifiers | `judge.py extract`, `judge.py train` |
 | Check whether the model reads its header | `tag_loss_test.py` |
 
-(*) The genres, periods and forms of the MuseScore scores were annotated from their titles; these annotations are not provided.
-
 `train_aria.py --max-time-run 20` skips corrupted files containing giant silences: five files in our corpus made the model generate endless silence.
 
 **Qwen route (historical)**: `build_midi_vocab.py`, `data_mix.py`, `train.py`, `run_trial.sh`, `run_pretrain.sh`, `run_finetune.sh`, `run_tags.sh`, `eval_tags.py`, `compare_baseline.py`, `compare_finetune.py`.
@@ -110,8 +104,7 @@ The data is not provided. Download Aria-MIDI (the "pruned" version) into `data/a
 
 - **Code in this repository**: MIT licence (`LICENSE`).
 - **aria-medium-base** and **aria-utils**: Apache-2.0 (EleutherAI / loubb).
-- **Aria-MIDI**: CC-BY-NC-SA 4.0, non-commercial use. Our fine-tuned weights and our judge were trained on this data and on MuseScore scores: they are **not published**, and generated MIDI is not redistributed.
-- **MuseScore scores**: downloaded for personal use; they are not redistributed.
+- **Aria-MIDI**: CC-BY-NC-SA 4.0, non-commercial use.
 
 ## Layout
 
