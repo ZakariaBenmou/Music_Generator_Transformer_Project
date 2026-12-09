@@ -101,7 +101,7 @@ ln -s ~/venvs/music_llm venv
 **Qwen route (historical)**: `build_midi_vocab.py`, `data_mix.py`, `train.py`, `run_trial.sh`, `run_pretrain.sh`, `run_finetune.sh`, `run_tags.sh`, `eval_tags.py`, `compare_baseline.py`, `compare_finetune.py`.
 
 ## Models weights
-> [https://huggingface.co/ZakBenm/SupCon_ANN_Style_Project](https://huggingface.co/ZakBenm/Music_Generator_Transformer_Project)
+> [https://huggingface.co/ZakBenm/Music_Generator_Transformer_Project](https://huggingface.co/ZakBenm/Music_Generator_Transformer_Project)
 
 ## Licences and data
 
